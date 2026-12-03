@@ -45,6 +45,22 @@ const server=http.createServer(async(req,res)=>{
  if(req.method!=='GET'&&req.method!=='HEAD')return respond(res,405,{error:'Methode nicht erlaubt'});
  const filename=pathname==='/'?'/index.html':pathname;
  if(!/^\/[a-zA-Z0-9_.\/-]+$/.test(filename)||filename.includes('..')||filename.startsWith('/server.')||filename.startsWith('/.'))return respond(res,404,{error:'Nicht gefunden'});
- try{const buffer=await readFile(path.join(ROOT,filename));res.writeHead(200,{'Content-Type':mime[path.extname(filename)]||'application/octet-stream','X-Content-Type-Options':'nosniff','Cache-Control':filename==='/index.html'?'no-cache':'public, max-age=3600'});res.end(req.method==='HEAD'?undefined:buffer)}catch{return respond(res,404,{error:'Nicht gefunden'})}
+ const isEntry=filename==='/index.html';
+ const isServiceWorker=filename==='/sw.js';
+ try {
+  let buffer=await readFile(path.join(ROOT,filename));
+  if(isEntry){
+   // A new URL keeps older iOS web views from reusing the cached layout and media settings.
+   buffer=Buffer.from(buffer.toString('utf8')
+    .replace(/linguaworld-woojin-avatar-v53\.css(?:\?[^"]*)?"/,'linguaworld-woojin-avatar-v53.css?v=ios-layout-1"')
+    .replace(/privacy-controls-v58\.js(?:\?[^"]*)?"/,'privacy-controls-v58.js?v=ios-layout-1"'));
+  }
+  res.writeHead(200,{
+   'Content-Type':mime[path.extname(filename)]||'application/octet-stream',
+   'X-Content-Type-Options':'nosniff',
+   'Cache-Control':isEntry||isServiceWorker?'private, no-store':'public, max-age=3600'
+  });
+  res.end(req.method==='HEAD'?undefined:buffer);
+ }catch{return respond(res,404,{error:'Nicht gefunden'})}
 });
 server.listen(PORT,'0.0.0.0',()=>console.log(`Woo Jin auf Port ${PORT} · KI optional serverseitig`));
