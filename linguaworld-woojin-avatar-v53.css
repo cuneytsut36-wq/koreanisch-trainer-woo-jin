@@ -95,3 +95,250 @@ html[data-lw48] #main .lw53-hero .lw53-motion::after{
 }
 @keyframes lw57-breeze{0%{transform:translate3d(15px,-9px,0);opacity:.42}50%{opacity:.78}100%{transform:translate3d(-19px,15px,0);opacity:.55}}
 @media(prefers-reduced-motion:reduce){html[data-lw48] #main .lw53-hero .lw53-motion::after{animation:none!important;display:none!important}}
+
+/* Shared spacing and contrast, with independent space for text and moving images. */
+:root {
+  --lw-ink: #172d2a;
+  --lw-muted: #405651;
+  --lw-accent: #1c624f;
+  --lw-surface: #fff;
+  --lw-tint: #eaf5ee;
+  --lw-border: #b7ccc2;
+  --lw-gap: clamp(.875rem, 2.5vw, 1.5rem);
+}
+html[data-lw48] body {
+  background: #f2f7f4 !important;
+  color: var(--lw-ink) !important;
+}
+html[data-lw48] #main { padding-bottom: var(--lw-gap) !important; }
+html[data-lw48] #main .lw48-home {
+  max-width: 46rem !important;
+  padding-inline: var(--lw-gap) !important;
+  gap: var(--lw-gap) !important;
+}
+html[data-lw48] #main .lw48-header,
+html[data-lw48] #main .lw48-header-actions,
+html[data-lw48] #main :is(.lw48-progress-heading,.lw48-progress-bottom) {
+  flex-wrap: wrap;
+  gap: .625rem !important;
+}
+html[data-lw48] #main .lw48-header { margin: 0 !important; }
+html[data-lw48] #main .lw48-hero.lw53-hero {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.618fr);
+  grid-template-areas: "intro media" "intro control" "panel panel";
+  align-items: center;
+  column-gap: var(--lw-gap);
+  row-gap: .625rem;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: var(--lw-gap) !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--lw-border) !important;
+  border-radius: 1.5rem !important;
+  background: var(--lw-surface) !important;
+  z-index: auto !important;
+}
+html[data-lw48] #main .lw53-hero::before,
+html[data-lw48] #main .lw53-hero::after { display: none !important; }
+html[data-lw48] #main .lw53-hero .lw48-hero-text {
+  grid-area: intro;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0;
+  text-align: center;
+  pointer-events: auto;
+}
+html[data-lw48] #main .lw48-hero h1 {
+  font-size: clamp(1.65rem, 4vw, 2.35rem) !important;
+  color: var(--lw-ink) !important;
+  overflow-wrap: anywhere !important;
+}
+html[data-lw48] #main .lw48-description {
+  max-width: none !important;
+  font-size: 1rem !important;
+}
+html[data-lw48] #main .lw53-hero .lw53-motion {
+  grid-area: media;
+  position: relative !important;
+  inset: auto !important;
+  width: 100%;
+  aspect-ratio: 1.618;
+  border-radius: 1rem;
+  background: var(--lw-tint) url("woo-jin-portrait.webp") center 36% / cover no-repeat;
+}
+html[data-lw48] #main .lw53-hero .lw53-motion::before { display: none !important; }
+html[data-lw48] #main .lw53-hero .lw53-video { object-position: 70% center; }
+html[data-lw48] #main .lw53-hero .lw53-avatar {
+  grid-area: control;
+  position: static !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 44px !important;
+  display: grid !important;
+  place-items: center;
+  outline-offset: 3px !important;
+  background: var(--lw-tint) !important;
+  border: 1px solid var(--lw-border) !important;
+  border-radius: .75rem !important;
+}
+html[data-lw48] #main .lw53-hero .lw53-avatar-label {
+  position: static;
+  background: transparent !important;
+  color: var(--lw-accent);
+  border: 0;
+  box-shadow: none;
+  font-size: .875rem;
+}
+html[data-lw48] #main .lw53-hero .lw53-panel {
+  grid-area: panel;
+  position: static;
+  width: 100%;
+  margin: 0;
+  box-shadow: none;
+  background: var(--lw-surface);
+  color: var(--lw-ink);
+  border-color: var(--lw-border);
+}
+html[data-lw48] #main .lw53-hero .lw53-panel p {
+  font-size: .875rem;
+  color: var(--lw-muted);
+}
+html[data-lw48] #main .lw53-hero .lw53-panel-actions button {
+  min-height: 44px;
+  font-size: .875rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html[data-lw48] #main .lw48-progress { margin: 0 !important; }
+html[data-lw48] #main .lw48-feature-grid { gap: var(--lw-gap) !important; }
+html[data-lw48] #main .lw48-feature {
+  height: auto !important;
+  min-height: 9.5rem !important;
+  max-height: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+html[data-lw48] #main .lw48-feature-arrow { display: none !important; }
+html[data-lw48] #main :is(.lw48-progress,.lw48-feature) {
+  background: var(--lw-surface) !important;
+  border-color: var(--lw-border) !important;
+}
+html[data-lw48] #main :is(.lw48-feature-sub,.lw48-description,.lw48-xp),
+html[data-lw48] #main .lw48-progress-heading > span {
+  color: var(--lw-muted) !important;
+  font-size: .875rem !important;
+}
+html[data-lw48] #main .lw53-hero .lw53-panel-actions .lw53-coach,
+html[data-lw48] #bottomNav.lw42-nav > button.active {
+  background: var(--lw-accent) !important;
+  color: #fff !important;
+}
+html[data-lw48] #bottomNav.lw42-nav,
+html[data-lw48] #lw58-privacy-shortcut {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  width: min(calc(100% - 2 * var(--lw-gap)), 43rem) !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: var(--lw-gap) auto !important;
+  background: var(--lw-surface) !important;
+  border-color: var(--lw-border) !important;
+}
+html[data-lw48] #bottomNav.lw42-nav > button {
+  min-height: 44px !important;
+  height: auto !important;
+  max-height: none !important;
+  color: var(--lw-accent) !important;
+}
+html[data-lw48] #bottomNav.lw42-nav > button > span {
+  font-size: .75rem !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+html[data-lw48] #lw58-privacy-shortcut {
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: .875rem;
+}
+html[data-lw48] #lw58-privacy-shortcut :is(a,button) { color: var(--lw-accent); }
+html[data-lw48] #lw58-privacy-shortcut button { background: var(--lw-tint); }
+html[data-lw48] :is(#main, #bottomNav, #lw58-privacy-shortcut) :is(button,a,select,input):focus-visible {
+  outline: 2px solid var(--lw-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 36rem) {
+  html[data-lw48] #main .lw48-hero.lw53-hero {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "intro" "media" "control" "panel";
+  }
+  html[data-lw48] #main .lw48-hero-text { padding-block: .375rem .625rem; }
+}
+html[data-lw48] #main .lw53-hero.lw53-hero:has(.lw53-panel:not([hidden])) {
+  margin-bottom: 0 !important;
+  z-index: auto !important;
+}
+html[data-lw48] #main .lw53-motion:not(.lw53-privacy-idle)::before {
+  content: "";
+  display: block !important;
+  position: absolute;
+  z-index: 4;
+  inset: 0 auto auto 0;
+  width: 32%;
+  height: 45%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 10% 12%, #f9f8f2 26%, transparent 76%);
+}
+html[data-lw48][data-lw35] body {
+  --day-ink: var(--lw-ink);
+  --day-muted: var(--lw-muted);
+  --day-green: var(--lw-accent);
+  --day-soft: var(--lw-tint);
+  --day-stroke: var(--lw-border);
+}
+html[data-lw48] body .app aside.side {
+  background: var(--lw-tint) !important;
+  color: var(--lw-ink) !important;
+  border-color: var(--lw-border) !important;
+}
+html[data-lw48] body .app #sideNav button {
+  background: var(--lw-surface) !important;
+  color: var(--lw-accent) !important;
+  -webkit-text-fill-color: var(--lw-accent) !important;
+}
+html[data-lw48] body .app #sideNav button.active {
+  background: var(--lw-accent) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html[data-lw48] #main .lw53-hero #lw53-panel .lw53-panel-actions button.lw53-coach {
+  background: var(--lw-accent) !important;
+  color: #fff !important;
+}
+html[data-lw48] #main .lw53-hero button.lw53-avatar .lw53-avatar-label,
+html[data-lw48] #main .lw53-hero button.lw53-avatar .lw53-avatar-label > span {
+  color: var(--lw-accent) !important;
+  -webkit-text-fill-color: var(--lw-accent) !important;
+}
+html[data-lw48] .app .lw34-sidebar,
+html[data-lw48] .app .lw34-sidebar :is(.lw34-nav-item,.lw34-side-progress,.lw34-profile) {
+  background: var(--lw-surface) !important;
+  color: var(--lw-ink) !important;
+  border-color: var(--lw-border) !important;
+}
+html[data-lw48] .app .lw34-sidebar .lw34-nav-item.active {
+  background: var(--lw-accent) !important;
+  color: #fff !important;
+}
+@media (max-width: 36rem) {
+  html[data-lw48] #main .lw48-header { justify-content: center !important; }
+  html[data-lw48] #main .lw48-header-actions {
+    width: 100%;
+    justify-content: center !important;
+  }
+}
