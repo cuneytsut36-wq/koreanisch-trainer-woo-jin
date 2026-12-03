@@ -52,8 +52,9 @@ const server=http.createServer(async(req,res)=>{
   if(isEntry){
    // A new URL keeps older iOS web views from reusing the cached layout and media settings.
    buffer=Buffer.from(buffer.toString('utf8')
-    .replace(/linguaworld-woojin-avatar-v53\.css(?:\?[^"]*)?"/,'linguaworld-woojin-avatar-v53.css?v=ios-layout-1"')
-    .replace(/privacy-controls-v58\.js(?:\?[^"]*)?"/,'privacy-controls-v58.js?v=ios-layout-1"'));
+    .replace(/linguaworld-woojin-avatar-v53\.css(?:\?[^"]*)?"/,'linguaworld-woojin-avatar-v53.css?v=pixel-app-1"')
+    .replace(/privacy-controls-v58\.js(?:\?[^"]*)?"/,'privacy-controls-v58.js?v=pixel-app-1"')
+    .replace('</head>', '<link rel="stylesheet" href="/assets/pixel-app.css?v=1"><script defer src="/assets/pixel-app.js?v=1"></script></head>'));
   }
   res.writeHead(200,{
    'Content-Type':mime[path.extname(filename)]||'application/octet-stream',
